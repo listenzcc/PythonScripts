@@ -35,7 +35,9 @@ def pdf_to_word(pdf_path, word_path, dpi=150, page_width_cm=16.0):
         section.right_margin = Cm(2)
 
     # 缩放比例: dpi / 72 (PDF默认72dpi)
-    zoom = dpi / 72
+    # zoom = dpi / 72
+    # zoom = dpi / 144
+    zoom = 1
     matrix = pymupdf.Matrix(zoom, zoom)
 
     total = len(doc)
@@ -78,18 +80,36 @@ if __name__ == "__main__":
         "Convert pdf to word. Print pdf to word page by page, actually."
     )
     parser.add_argument("-f", "--file", required=True, help="The pdf file to convert")
+    parser.add_argument(
+        "-d",
+        "--dir",
+        required=False,
+        action="store_true",
+        help="Whether using the dir mode, if true, the file is considered as a dir. All the .pdf files are converted.",
+    )
 
     opt = parser.parse_args()
     print(opt)
 
-    pdf_path = Path(opt.file)
-    out_path = pdf_path.with_suffix(".docx")
+    if opt.dir:
+        for pdf_path in [e for e in Path(opt.file).glob("*.pdf") if e.is_file()]:
+            out_path = pdf_path.with_suffix(".docx")
 
-    pdf_to_word(
-        pdf_path=pdf_path,  # 改成你的PDF路径
-        word_path=out_path,  # 输出Word路径
-        dpi=150,  # 分辨率，可调高到200-300提升清晰度
-        page_width_cm=16.0,  # 图片宽度
-    )
+            pdf_to_word(
+                pdf_path=pdf_path,  # 改成你的PDF路径
+                word_path=out_path,  # 输出Word路径
+                dpi=150,  # 分辨率，可调高到200-300提升清晰度
+                page_width_cm=16.0,  # 图片宽度
+            )
+    else:
+        pdf_path = Path(opt.file)
+        out_path = pdf_path.with_suffix(".docx")
+
+        pdf_to_word(
+            pdf_path=pdf_path,  # 改成你的PDF路径
+            word_path=out_path,  # 输出Word路径
+            dpi=150,  # 分辨率，可调高到200-300提升清晰度
+            page_width_cm=16.0,  # 图片宽度
+        )
 
 # %%
