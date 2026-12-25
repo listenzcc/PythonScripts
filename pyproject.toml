@@ -1,0 +1,41 @@
+[project]
+name = "pythonscripts"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "listenzcc", email = "cc.public@outlook.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "colorama==0.4.6",
+    "flatbuffers==26.12.11",
+    "idna==3.22",
+    "lxml==6.2.1",
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "onnxruntime==1.32.0",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "protobuf==7.37.1",
+    "psutil==7.2.2",
+    "pymupdf==2.3",
+    "pymupdf-layout==2.3",
+    "pymupdf4llm==2.3",
+    "python-docx==1.2.0",
+    "pyyaml==6.0.5",
+    "requests==2.34.2",
+    "tabulate==0.10.0",
+    "tqdm==4.70.2",
+    "typing-extensions==4.16.0",
+    "urllib3==2.8.1",
+]
+
+[project.scripts]
+pythonscripts = "pythonscripts:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
